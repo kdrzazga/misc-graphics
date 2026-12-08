@@ -18,6 +18,7 @@ public final class Year1987 extends Year {
     // Stage start frames, relative to the start of the year
     private final long morrisChangFrame = seconds(10);   // the TSMC logo is complete at 8 s and stays 2 s
     private final long morrisChangEndFrame = seconds(15);
+    private final long amigaFrame = morrisChangEndFrame;
 
     private final long crossFadeFrames = seconds(1);
 
@@ -40,6 +41,7 @@ public final class Year1987 extends Year {
     private final Texture chineseName;
     private final TypedCode perlCode;
     private final VideoClip dizzy;
+    private final AmigaMatrioshka amigaMatrioshka;
 
     Year1987(long startingFrame) {
         super("anniversaries27/1987.mp3", startingFrame);
@@ -53,6 +55,7 @@ public final class Year1987 extends Year {
         // larry.pl is runnable and prints the sentence about Perl and Larry Wall
         perlCode = new TypedCode("anniversaries27/code/larry.pl", 15, 22, terminalGreen, perlTypingFrames);
         // 4 s, 640x360 video fitted to the canvas width: 797x448, centred vertically
+        amigaMatrioshka = new AmigaMatrioshka(canvas);
         dizzy = new VideoClip("anniversaries27/video/Dizzy1.mp4", 30, 104, 160, 797, 448, false);
     }
 
@@ -67,6 +70,8 @@ public final class Year1987 extends Year {
             drawMorrisChang(batch, relFrame);
         if (chineseNameFrame <= relFrame && relFrame < chineseNameEndFrame)
             drawChineseName(batch, relFrame);
+        if (amigaFrame <= relFrame && relFrame < amigaFrame + amigaMatrioshka.durationFrames())
+            amigaMatrioshka.draw(batch, relFrame - amigaFrame);
         if (perlFrame <= relFrame && relFrame < dizzyFrame)
             perlCode.draw(batch, canvas.x + codeMargin, canvas.y + canvas.height - codeMargin, relFrame - perlFrame);
         if (relFrame >= dizzyFrame)
