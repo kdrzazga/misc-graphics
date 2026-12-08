@@ -18,7 +18,8 @@ public final class Year1962 extends Year {
     private final long uralFrame = 930;
     private final long minskFrame = 1050;
     private final long ferriteMemoryFrame = 36 * 60;
-    private final long ferriteMemoryFrames = 2 * 60;
+    private final long ferriteMemoryFrames = 4 * 60;
+    private final long ferriteMemoryFadeInFrames = 2 * 60;
     private final long fadeInFrames = 30;
     private final float codeMargin = 20;
     private final Color terminalGreen = new Color(0.35f, 1f, 0.35f, 1);
@@ -86,7 +87,7 @@ public final class Year1962 extends Year {
         if (relFrame >= minskFrame)
             minsk.drawWhole(batch, fadeIn(relFrame - minskFrame));
         if (ferriteMemoryFrame <= relFrame && relFrame < ferriteMemoryFrame + ferriteMemoryFrames)
-            ferriteMemory.drawWhole(batch, (relFrame - ferriteMemoryFrame) / (float) ferriteMemoryFrames);
+            ferriteMemory.drawWhole(batch, Math.min(1f, (relFrame - ferriteMemoryFrame) / (float) ferriteMemoryFadeInFrames));
         batch.end();
     }
 
