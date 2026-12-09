@@ -17,6 +17,9 @@ public final class Year1962 extends Year {
     private final long fortranFrame = 710;
     private final long uralFrame = 930;
     private final long minskFrame = 1050;
+    private final long ferriteMemoryFrame = 36 * 60;
+    private final long ferriteMemoryFrames = 4 * 60;
+    private final long ferriteMemoryFadeInFrames = 2 * 60;
     private final long fadeInFrames = 30;
     private final float codeMargin = 20;
     private final Color terminalGreen = new Color(0.35f, 1f, 0.35f, 1);
@@ -27,6 +30,7 @@ public final class Year1962 extends Year {
     private final TypedCode fortranCode;
     private final FittedPicture ural;
     private final FittedPicture minsk;
+    private final FittedPicture ferriteMemory;
 
     Year1962(long startingFrame) {
         super("anniversaries27/1962.mp3", startingFrame);
@@ -49,6 +53,7 @@ public final class Year1962 extends Year {
                 new Rectangle(canvas.x, canvas.y + canvas.height - 354, 598, 354), Color.BLACK);
         minsk = new FittedPicture("anniversaries27/pics/1962/minsk.png",
                 new Rectangle(canvas.x + canvas.width - 598, canvas.y, 598, 360), Color.BLACK);
+        ferriteMemory = new FittedPicture("anniversaries27/pics/1962/ferrite-memory.png", canvas, Color.BLACK);
     }
 
     @Override
@@ -81,6 +86,8 @@ public final class Year1962 extends Year {
         ural.drawWhole(batch, fadeIn(relFrame - uralFrame));
         if (relFrame >= minskFrame)
             minsk.drawWhole(batch, fadeIn(relFrame - minskFrame));
+        if (ferriteMemoryFrame <= relFrame && relFrame < ferriteMemoryFrame + ferriteMemoryFrames)
+            ferriteMemory.drawWhole(batch, Math.min(1f, (relFrame - ferriteMemoryFrame) / (float) ferriteMemoryFadeInFrames));
         batch.end();
     }
 

@@ -8,6 +8,6 @@ public class CommodoreXmas extends org.kd.common.Demo {
         CommodoreXmas.analyzeArguments(args);
         var config = org.kd.common.Demo.createConfig("Commodore Xmas 25 (Dream 210)");
         //config.fullscreen = false;
-        new LwjglApplication(new DreamAnimationMgr(), config);
+        new LwjglApplication(withStartTrigger(new DreamAnimationMgr()), config);
     }
 }

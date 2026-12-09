@@ -27,6 +27,6 @@ public class Anniversaries27Demo extends Demo {
 
         System.out.println(Globals.startTime);
 
-        new LwjglApplication(new Win311IntroManager(demoWidth, demoHeight), config);
+        new LwjglApplication(withStartTrigger(new Win311IntroManager(demoWidth, demoHeight)), config);
     }
 }
