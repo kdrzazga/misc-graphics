@@ -8,6 +8,6 @@ public class WinterDemo25 extends org.kd.common.Demo {
         WinterDemo25.analyzeArguments(args);
         var config = org.kd.common.Demo.createConfig("Winter Demo");
         //config.fullscreen = false;
-        new LwjglApplication(new WinterAnimationMgr(), config);
+        new LwjglApplication(withStartTrigger(new WinterAnimationMgr()), config);
     }
 }

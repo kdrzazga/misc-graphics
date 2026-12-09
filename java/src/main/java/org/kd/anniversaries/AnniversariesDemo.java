@@ -7,7 +7,7 @@ public class AnniversariesDemo extends org.kd.common.Demo {
     public static void main(String[] args) {
         AnniversariesDemo.analyzeArguments(args);
         var config = org.kd.common.Demo.createConfig("Anniversaries Demo");
-        new LwjglApplication(new AnniversariesAnimationMgr(), config);
+        new LwjglApplication(withStartTrigger(new AnniversariesAnimationMgr()), config);
 
     }
 }

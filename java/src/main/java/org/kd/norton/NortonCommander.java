@@ -12,6 +12,6 @@ public class NortonCommander extends Demo {
         config.height = 768;
         config.fullscreen = false;
 
-        new LwjglApplication(new NortonManager("win311/EscapeRamos.mp3"), config);
+        new LwjglApplication(withStartTrigger(new NortonManager("win311/EscapeRamos.mp3")), config);
     }
 }

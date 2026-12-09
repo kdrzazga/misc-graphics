@@ -12,6 +12,6 @@ public class GoodJobMrJobs extends Demo {
         config.height = 990;//
         //config.fullscreen = false;
 
-        new LwjglApplication(new GoodJobAnimationMgr(), config);
+        new LwjglApplication(withStartTrigger(new GoodJobAnimationMgr()), config);
     }
 }
